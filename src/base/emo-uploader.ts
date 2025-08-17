@@ -1,7 +1,9 @@
 import type { EmoParms } from './emo-parms'
+import type { Config } from '../config'
 
 export abstract class EmoUploader {
   parms!: EmoParms
+  config?: Config
   abstract upload (file: File): Promise<string>
   isValid (): boolean { // check the necessary parameters, type: string
     let result = true

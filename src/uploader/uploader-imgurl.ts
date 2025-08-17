@@ -4,16 +4,18 @@ import type { ImgurlParms } from '../parms/parms-imgurl'
 import { EmoFormData } from '../utils/emo-formdata'
 import { EmoUploader } from '../base/emo-uploader'
 import { CONTENT_TYPE_FORMDATA } from '../base/constants'
+import type { Config } from '../config'
 
 export class ImgurlUploader extends EmoUploader {
   parms!: ImgurlParms
-  constructor (imgurlParms: ImgurlParms) {
+  constructor (imgurlParms: ImgurlParms, config?: Config) {
     super()
     this.parms = imgurlParms
+    this.config = config
   }
 
   async upload (file: File): Promise<string> {
-    const formData = new EmoFormData()
+    const formData = new EmoFormData(this.config)
     await formData.add('uid', this.parms.required.uid)
     await formData.add('token', this.parms.required.token)
     await formData.add('file', file)

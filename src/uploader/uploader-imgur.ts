@@ -5,16 +5,18 @@ import { EmoFormData } from '../utils/emo-formdata'
 import { EmoUploader } from '../base/emo-uploader'
 import { CONTENT_TYPE_FORMDATA, IMGUR_ACCESS_TOKEN_LOCALSTORAGE_KEY, IMGUR_DEFAULT_ID } from '../base/constants'
 import { t } from '../lang/helpers'
+import type { Config } from '../config'
 
 export class ImgurUploader extends EmoUploader {
   parms!: ImgurParms
-  constructor (imgurlParms: ImgurParms) {
+  constructor (imgurlParms: ImgurParms, config?: Config) {
     super()
     this.parms = imgurlParms
+    this.config = config
   }
 
   async upload (file: File): Promise<string> {
-    const formData = new EmoFormData()
+    const formData = new EmoFormData(this.config)
     await formData.add('image', file)
     let req: RequestUrlParam
     if (this.parms.anonymous) { // anonymous upload

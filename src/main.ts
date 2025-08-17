@@ -62,16 +62,16 @@ export default class Emo extends Plugin {
     let uploader: EmoUploader
     if (files.length > 0) {
       const UploaderMap = {
-        [HostingProvider.Github]: () => new GithubUploader(this.config.github_parms),
-        [HostingProvider.ImgURL]: () => new ImgurlUploader(this.config.imgurl_parms),
-        [HostingProvider.Cloudinary]: () => new CloudinaryUploader(this.config.cloudinary_parms),
-        [HostingProvider.Smms]: () => new SmmsUploader(this.config.smms_parms),
-        [HostingProvider.Imgbb]: () => new ImgbbUploader(this.config.imgbb_parms),
-        [HostingProvider.Imgur]: () => new ImgurUploader(this.config.imgur_parms),
-        [HostingProvider.Catbox]: () => new CatboxUploader(this.config.catbox_parms),
-        [HostingProvider.Chevereto]: () => new CheveretoUploader(this.config.chevereto_parms),
-        [HostingProvider.Alist]: () => new AlistUploader(this.config.alist_parms),
-        [HostingProvider.EasgyImage]: () => new EasyImageUploader(this.config.easyimage_parms)
+        [HostingProvider.Github]: () => new GithubUploader(this.config.github_parms, this.config),
+        [HostingProvider.ImgURL]: () => new ImgurlUploader(this.config.imgurl_parms, this.config),
+        [HostingProvider.Cloudinary]: () => new CloudinaryUploader(this.config.cloudinary_parms, this.config),
+        [HostingProvider.Smms]: () => new SmmsUploader(this.config.smms_parms, this.config),
+        [HostingProvider.Imgbb]: () => new ImgbbUploader(this.config.imgbb_parms, this.config),
+        [HostingProvider.Imgur]: () => new ImgurUploader(this.config.imgur_parms, this.config),
+        [HostingProvider.Catbox]: () => new CatboxUploader(this.config.catbox_parms, this.config),
+        [HostingProvider.Chevereto]: () => new CheveretoUploader(this.config.chevereto_parms, this.config),
+        [HostingProvider.Alist]: () => new AlistUploader(this.config.alist_parms, this.config),
+        [HostingProvider.EasgyImage]: () => new EasyImageUploader(this.config.easyimage_parms, this.config)
       }
       uploader = UploaderMap[this.config.choice]()
       if (uploader.isValid()) { // check the necessary parameters
@@ -84,9 +84,20 @@ export default class Emo extends Plugin {
             const showTag = file.type.startsWith('image') ? 0 : 1// whether use `!` at the beginning
             this.replaceText(editor, pastePlaceText, markdownText.slice(showTag)) // use image/file link
           }).catch(err => {
-            this.replaceText(editor, pastePlaceText, `[${this.config.choice} upload error]()`)
-            console.log(new Notice(this.config.choice + t('upload error'), 2000))
-            console.log(err)
+            // 获取详细错误信息
+            let errorMessage = err.message || JSON.stringify(err);
+            if (errorMessage.length > 50) {
+              errorMessage = errorMessage.substring(0, 50) + '...';
+            }
+            
+            // 在编辑器中显示错误
+            this.replaceText(editor, pastePlaceText, `[${this.config.choice} upload error: ${errorMessage}]()`)
+            
+            // 显示通知
+            console.log(new Notice(`${this.config.choice} ${t('upload error')}: ${errorMessage}`, 5000))
+            
+            // 详细记录错误到控制台
+            console.error('Upload failed:', err)
           })
         }
       } else {

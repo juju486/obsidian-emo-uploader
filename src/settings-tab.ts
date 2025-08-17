@@ -80,6 +80,93 @@ export class EmoUploaderSettingTab extends PluginSettingTab {
           })
         })
     })
+
+    // 图片压缩设置
+    containerEl.createEl('h2', { text: t('image compression') })
+
+    new Setting(containerEl)
+      .setName(t('enable compression'))
+      .setDesc(t('enable compression desc'))
+      .addToggle((toggle) => {
+        toggle
+          .setValue(this.plugin.config.compress_images)
+          .onChange(async (value) => {
+            this.plugin.config.compress_images = value
+            await this.plugin.saveSettings()
+            // 更新其他压缩设置的可用性
+            updateCompressionSettings.call(this)
+          })
+      })
+
+    const qualitySetting = new Setting(containerEl)
+      .setName(t('compression quality'))
+      .setDesc(t('compression quality desc'))
+      .addSlider((slider) => {
+        slider
+          .setLimits(0.1, 1, 0.1)
+          .setValue(this.plugin.config.compression_quality)
+          .setDynamicTooltip()
+          .onChange(async (value) => {
+            this.plugin.config.compression_quality = value
+            await this.plugin.saveSettings()
+          })
+      })
+
+    const maxWidthSetting = new Setting(containerEl)
+      .setName(t('max width'))
+      .setDesc(t('max width desc'))
+      .addText((text) => {
+        text
+          .setValue(this.plugin.config.max_width.toString())
+          .onChange(async (value) => {
+            const num = parseInt(value)
+            if (!isNaN(num) && num > 0) {
+              this.plugin.config.max_width = num
+              await this.plugin.saveSettings()
+            }
+          })
+      })
+
+    const maxHeightSetting = new Setting(containerEl)
+      .setName(t('max height'))
+      .setDesc(t('max height desc'))
+      .addText((text) => {
+        text
+          .setValue(this.plugin.config.max_height.toString())
+          .onChange(async (value) => {
+            const num = parseInt(value)
+            if (!isNaN(num) && num > 0) {
+              this.plugin.config.max_height = num
+              await this.plugin.saveSettings()
+            }
+          })
+      })
+
+    const imageFormatSetting = new Setting(containerEl)
+      .setName(t('image format'))
+      .setDesc(t('image format desc'))
+      .addDropdown((dropdown) => {
+        dropdown
+          .addOption('image/webp', 'WebP')
+          .addOption('image/jpeg', 'JPEG')
+          .addOption('image/png', 'PNG')
+          .setValue(this.plugin.config.image_format)
+          .onChange(async (value) => {
+            this.plugin.config.image_format = value
+            await this.plugin.saveSettings()
+          })
+      })
+
+    // 更新压缩设置的可用性
+    const updateCompressionSettings = () => {
+      const isEnabled = this.plugin.config.compress_images
+      qualitySetting.setDisabled(!isEnabled)
+      maxWidthSetting.setDisabled(!isEnabled)
+      maxHeightSetting.setDisabled(!isEnabled)
+    }
+
+    // 初始化压缩设置的可用性
+    updateCompressionSettings.call(this)
   }
 
   setUpHandler (): void {

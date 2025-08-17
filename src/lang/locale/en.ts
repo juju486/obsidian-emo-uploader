@@ -12,6 +12,17 @@ export default {
   // settings-tab.ts
   'target hosting': 'target hosting',
   'target hosting desc': 'Choose your target. Before uploading, make sure you have completely filled in the necessary parameters of the selected platform.',
+  'image compression': 'Image Compression',
+  'enable compression': 'Enable Compression',
+  'enable compression desc': 'Compress images before uploading to reduce file size.',
+  'compression quality': 'Compression Quality',
+  'compression quality desc': 'Set image quality (0.1-1.0), lower values mean more compression.',
+  'max width': 'Max Width',
+  'max width desc': 'Maximum width of the compressed image (in pixels).',
+  'max height': 'Max Height',
+  'max height desc': 'Maximum height of the compressed image (in pixels).',
+  'image format': 'Image Format',
+  'image format desc': 'Choose the format for compressed images. WebP typically offers better compression.',
   // fragment-cloudinary.ts
   'Cloudinary Settings': 'Cloudinary Settings',
   'Upload Folder desc': 'Folder name to use in Cloudinary. Note, this will be ignored if you have a folder set in your Cloudinary Upload Preset. Not required.',

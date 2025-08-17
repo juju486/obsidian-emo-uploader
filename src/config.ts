@@ -31,6 +31,13 @@ export interface Config { // data from data.json
   chevereto_parms: CheveretoParms
   alist_parms: AlistParms
   easyimage_parms: EasyImageParms
+  // 图片压缩配置
+  compress_images: boolean
+  compression_quality: number
+  max_width: number
+  max_height: number
+  /** 图片输出格式，默认为 'image/webp' */
+  image_format: string
 }
 
 export enum HostingProvider { // target hosting
@@ -48,6 +55,11 @@ export enum HostingProvider { // target hosting
 
 export const DEFAULT_SETTINGS: Config = {
   choice: HostingProvider.Github,
+  compress_images: true,
+  compression_quality: 0.8,
+  max_width: 1920,
+  max_height: 1080,
+  image_format: 'image/webp',
   github_parms: GITHUB_DEFAULT_PARMS,
   imgur_parms: IMGUR_DEFAULT_PARMS,
   cloudinary_parms: CLOUDINARY_DEFAULT_PARMS,

@@ -12,6 +12,17 @@ export default {
   // settings-tab.ts
   'target hosting': '托管平台',
   'target hosting desc': '选择目标。上传之前，请确保所选平台的必要参数已填写完成。',
+  'image compression': '图片压缩',
+  'enable compression': '启用压缩',
+  'enable compression desc': '上传前压缩图片以减小文件大小',
+  'compression quality': '压缩质量',
+  'compression quality desc': '设置图片质量(0.1-1.0)，值越低压缩程度越高',
+  'max width': '最大宽度',
+  'max width desc': '压缩后图片的最大宽度(像素)',
+  'max height': '最大高度',
+  'max height desc': '压缩后图片的最大高度(像素)',
+  'image format': '图片格式',
+  'image format desc': '选择压缩图片的格式。WebP通常提供更好的压缩效果。',
   // fragment-cloudinary.ts
   'Cloudinary Settings': 'Cloudinary配置',
   'Upload Folder desc': '要在Cloudinary中使用的文件夹名称。注意，如果在Cloudinary预设了文件夹，则会忽略此项。可不填。',
